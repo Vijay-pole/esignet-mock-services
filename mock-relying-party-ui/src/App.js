@@ -11,6 +11,9 @@ import { useEffect, useState } from "react";
 import langConfigService from "./services/langConfigService";
 import BookAppointmentPage from "./pages/BookAppointment";
 
+import Login from "./components/Login";
+import InjiVerifyPage from "./pages/InjiVerifyPage";
+
 function App() {
   const { i18n } = useTranslation();
   const [langOptions, setLangOptions] = useState([]);
@@ -55,6 +58,9 @@ function App() {
           <Route path={process.env.PUBLIC_URL + "/userprofile"} element={<UserProfilePage langOptions={langOptions} />} />
           <Route path={process.env.PUBLIC_URL + "/registration"} element={<RegistrationPage langOptions={langOptions} />} />
           <Route path={process.env.PUBLIC_URL + "/bookappointment"} element={<BookAppointmentPage langOptions={langOptions}/>}/>
+
+          <Route path={process.env.PUBLIC_URL + "/inji-verify"} element={<InjiVerifyPage />}  />
+
         </Routes>
       </BrowserRouter>
       <ToastContainer position="top-center" hideProgressBar={true} pauseOnHover={false} draggable={false} />

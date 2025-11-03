@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Error } from "../common/Errors";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams,useNavigate } from "react-router-dom";
 import clientDetails from "../constants/clientDetails";
 import { useExternalScript } from "../hooks/useExternalScript";
 
@@ -9,6 +9,8 @@ export default function Login({ i18nKeyPrefix = "login" }) {
   const { i18n, t } = useTranslation("translation", {
     keyPrefix: i18nKeyPrefix,
   });
+
+  const navigate = useNavigate();
 
   const [searchParams, setSearchParams] = useSearchParams();
   const [error, setError] = useState(null);
@@ -136,6 +138,17 @@ export default function Login({ i18nKeyPrefix = "login" }) {
             </a>
           </p>
         </div>
+
+       {/* InjiVerify Button */}
+               <button
+                 className="w-full mt-6 bg-[#2F8EA3] hover:bg-[#2F8EA3]/90 text-white font-medium rounded-md text-sm px-5 py-2.5"
+                 onClick={() =>
+                   navigate(process.env.PUBLIC_URL + "/inji-verify")
+                 }
+               >
+                 Verify Verifiable Credential
+               </button>
+
       </div>
     </>
   );
